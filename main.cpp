@@ -1,7 +1,6 @@
 #include <iostream>
 #include <string>
 using namespace std;
-
 int main()
 {
     int choice, StudentID, SearchID;
@@ -13,39 +12,50 @@ int main()
 
     do
     {
-        cout << "\n===== STUDENT MANAGEMENT SYSTEM =====\n";
+        cout << "\n=========== STUDENT MANAGEMENT SYSTEM ===========\n";
         cout << "1. Add Student" << endl;
         cout << "2. Display Student Information" << endl;
-        cout << "3. Calculate Grade" << endl;
+        cout << "3. Calculate Marks and Grade" << endl;
         cout << "4. Check Pass or Fail" << endl;
         cout << "5. Search Student" << endl;
-        cout << "6. Update Marks" << endl;
-        cout << "7. Delete Student" << endl;
-        cout << "8. Show Total and Average" << endl;
-        cout << "9. Show Result Card" << endl;
-        cout << "10. Exit" << endl;
+        cout << "6. Exit" << endl;
         cout << "\nEnter your choice: ";
         cin >> choice;
 
         switch(choice)
         {
+            // OPTION 1: ADD STUDENT
             case 1:
                 cout << "\nEnter Student ID: ";
                 cin >> StudentID;
                 cout << "Enter Student Name: ";
                 cin >> StudentName;
-                cout << "Enter Biology Marks: ";
-                cin >> Subject1;
-                cout << "Enter Physics Marks: ";
-                cin >> Subject2;
-                cout << "Enter Chemistry Marks: ";
-                cin >> Subject3;
+                cout << "Enter Marks of Three Subjects:\n";
+                for(int i = 1; i <= 3; i++)
+                {
+                    if(i == 1)
+                    {
+                        cout << "Biology: ";
+                        cin >> Subject1;
+                    }
+                    else if(i == 2)
+                    {
+                        cout << "Physics: ";
+                        cin >> Subject2;
+                    }
+                    else
+                    {
+                        cout << "Chemistry: ";
+                        cin >> Subject3;
+                    }
+                }
                 totalmarks = Subject1 + Subject2 + Subject3;
                 averagemarks = totalmarks / 3.0;
                 studentAdded = true;
                 cout << "\nStudent Added Successfully!" << endl;
                 break;
 
+            // OPTION 2: DISPLAY STUDENT INFORMATION
             case 2:
                 if(studentAdded == true)
                 {
@@ -63,19 +73,30 @@ int main()
                 }
                 break;
 
+            // OPTION 3: CALCULATE GRADE
             case 3:
                 if(studentAdded == true)
                 {
-                    if(averagemarks >= 90)
+                    if(averagemarks >= 90 && averagemarks <= 100)
+                    {
                         cout << "\nGrade: A" << endl;
+                    }
                     else if(averagemarks >= 80)
+                    {
                         cout << "\nGrade: B" << endl;
+                    }
                     else if(averagemarks >= 70)
+                    {
                         cout << "\nGrade: C" << endl;
+                    }
                     else if(averagemarks >= 60)
+                    {
                         cout << "\nGrade: D" << endl;
+                    }
                     else
+                    {
                         cout << "\nGrade: F" << endl;
+                    }
                 }
                 else
                 {
@@ -83,13 +104,18 @@ int main()
                 }
                 break;
 
+            // OPTION 4: CHECK PASS OR FAIL
             case 4:
                 if(studentAdded == true)
                 {
                     if(averagemarks >= 50)
+                    {
                         cout << "\nStudent Passed!" << endl;
+                    }
                     else
+                    {
                         cout << "\nStudent Failed!" << endl;
+                    }
                 }
                 else
                 {
@@ -97,15 +123,27 @@ int main()
                 }
                 break;
 
+            // OPTION 5: SEARCH STUDENT
             case 5:
                 if(studentAdded == true)
                 {
                     cout << "\nEnter Student ID to Search: ";
                     cin >> SearchID;
                     if(SearchID == StudentID)
-                        cout << "\nStudent Found! Name: " << StudentName << endl;
+                    {
+                        cout << "\nStudent Found!" << endl;
+                        cout << "Student ID: " << StudentID << endl;
+                        cout << "Student Name: " << StudentName << endl;
+                        cout << "Biology: " << Subject1 << endl;
+                        cout << "Physics: " << Subject2 << endl;
+                        cout << "Chemistry: " << Subject3 << endl;
+                        cout << "Total Marks: " << totalmarks << endl;
+                        cout << "Average Marks: " << averagemarks << endl;
+                    }
                     else
+                    {
                         cout << "\nStudent Not Found!" << endl;
+                    }
                 }
                 else
                 {
@@ -113,77 +151,16 @@ int main()
                 }
                 break;
 
+            // OPTION 6: EXIT
             case 6:
-                if(studentAdded == true)
-                {
-                    cout << "\nEnter New Biology Marks: ";
-                    cin >> Subject1;
-                    cout << "Enter New Physics Marks: ";
-                    cin >> Subject2;
-                    cout << "Enter New Chemistry Marks: ";
-                    cin >> Subject3;
-                    totalmarks = Subject1 + Subject2 + Subject3;
-                    averagemarks = totalmarks / 3.0;
-                    cout << "\nMarks Updated Successfully!" << endl;
-                }
-                else
-                {
-                    cout << "\nPlease Add Student First!" << endl;
-                }
-                break;
-
-            case 7:
-                if(studentAdded == true)
-                {
-                    studentAdded = false;
-                    totalmarks = 0;
-                    averagemarks = 0;
-                    cout << "\nStudent Deleted Successfully!" << endl;
-                }
-                else
-                {
-                    cout << "\nNo Student Record to Delete!" << endl;
-                }
-                break;
-
-            case 8:
-                if(studentAdded == true)
-                {
-                    cout << "\nTotal Marks: " << totalmarks << " / 300" << endl;
-                    cout << "Average Marks: " << averagemarks << endl;
-                    cout << "Percentage: " << (totalmarks * 100 / 300) << "%" << endl;
-                }
-                else
-                {
-                    cout << "\nPlease Add Student First!" << endl;
-                }
-                break;
-
-            case 9:
-                if(studentAdded == true)
-                {
-                    cout << "\n===== RESULT CARD =====" << endl;
-                    cout << "Name: " << StudentName << " ID: " << StudentID << endl;
-                    cout << "Total: " << totalmarks << " Average: " << averagemarks << endl;
-                    if(averagemarks >= 50)
-                        cout << "Status: PASS" << endl;
-                    else
-                        cout << "Status: FAIL" << endl;
-                }
-                else
-                {
-                    cout << "\nPlease Add Student First!" << endl;
-                }
-                break;
-
-            case 10:
                 cout << "\nThank You for Using Student Management System" << endl;
                 break;
 
+            // INVALID CHOICE
             default:
-                cout << "\nInvalid Choice! Please Select Between 1 and 10." << endl;
+                cout << "\nInvalid Choice! Please Select Between 1 and 6." << endl;
         }
-    } while(choice != 10);
+    } while(choice != 6);
 
     return 0;
 }
